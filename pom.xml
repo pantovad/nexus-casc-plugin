@@ -5,13 +5,13 @@
     <parent>
         <groupId>org.sonatype.nexus.plugins</groupId>
         <artifactId>nexus-plugins</artifactId>
-        <version>3.72.0-04</version>
+        <version>3.77.0-08</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.github.pantovad</groupId>
     <artifactId>nexus-casc-plugin</artifactId>
-    <version>3.73.0-12</version>
+    <version>3.77.0-08</version>
     <packaging>bundle</packaging>
 
     <name>nexus-casc-plugin</name>
@@ -59,8 +59,8 @@
     </issueManagement>
 
     <properties>
-        <nexus.docker.version>3.73.0</nexus.docker.version>
-        <nexus.pkg.version>3.73.0-12</nexus.pkg.version>
+        <nexus.docker.version>3.77.0</nexus.docker.version>
+        <nexus.pkg.version>3.77.0-08</nexus.pkg.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.build.timestamp.format>yyyy-MM-dd HH:mm:ss</maven.build.timestamp.format>
         <maven-surefire-plugin.version>3.0.0-M8</maven-surefire-plugin.version>
@@ -235,6 +235,14 @@
         <name>Central Repository</name>
         <url>https://repo.maven.apache.org/maven2</url>
       </repository>
+      <!-- Needed for groovy-eclipse-batch (plugin dependency resolution) -->
+    <repository>
+        <id>groovy-plugins</id>
+        <name>Groovy Plugins</name>
+        <url>https://groovy.jfrog.io/artifactory/plugins-release/</url>
+        <releases><enabled>true</enabled></releases>
+        <snapshots><enabled>false</enabled></snapshots>
+    </repository>
     </repositories>
     <pluginRepositories>
       <pluginRepository>
@@ -257,7 +265,7 @@
         </snapshots>
         <id>groovy</id>
         <name>Groovy Plugins</name>
-        <url>https://groovy.jfrog.io/ui/native/plugins-release</url>
+        <url>https://groovy.jfrog.io/artifactory/plugins-release</url>
       </pluginRepository>
     </pluginRepositories>
 
@@ -376,6 +384,19 @@
                     <allureDownloadUrl>https://repo.maven.apache.org/maven2/io/qameta/allure/allure-commandline/${allure.version}/allure-commandline-${allure.version}.zip</allureDownloadUrl>
                 </configuration>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <!-- Must match the parent's execution id exactly -->
+                        <id>buildsupport-bestpractices</id>
+                        <configuration>
+                            <skip>true</skip>
+                        </configuration>
+                        </execution>
+                    </executions>
+                </plugin>
         </plugins>
     </build>
 
